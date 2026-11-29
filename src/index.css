@@ -12451,3 +12451,21 @@ label.set2-row:active {
 .streak2-paws svg { width: 100%; max-width: 46px; aspect-ratio: 1; fill: #e3e9f1; }
 .streak2-paws .on svg { fill: #ffa94d; filter: drop-shadow(0 3px 4px rgba(232,150,42,.35)); }
 .streak2-paws .next svg { fill: #fff; stroke: #ffa94d; stroke-width: 2.2; stroke-dasharray: 3 2.5; animation: streakNext 1.4s ease-in-out infinite; }
+
+/* 연속 출석: 고양이·글씨를 카드 위로 (2026-11-29) */
+.home .streak3 { display: grid; margin-top: 18px; }
+.streak3-head { position: relative; z-index: 2; display: flex; align-items: flex-end; gap: 6px; padding-left: 8px; margin-bottom: -16px; }
+.streak3-cat { width: 78px; height: 78px; object-fit: contain; filter: drop-shadow(0 4px 4px rgba(40,50,80,.12)); }
+.streak3.on .streak3-cat { animation: gyBob 2.4s ease-in-out infinite; transform-origin: 50% 100%; }
+.streak3-label { margin-bottom: 24px; padding: 7px 16px; border-radius: 999px; background: #fff; box-shadow: var(--card-shadow); font-size: 20px; font-weight: 900; color: var(--ink); position: relative; }
+.streak3.on .streak3-label { background: #ffa94d; color: #fff; }
+.streak3-label::after { content: ''; position: absolute; left: -6px; bottom: 10px; border: 6px solid transparent; border-right-color: #fff; border-left: 0; }
+.streak3.on .streak3-label::after { border-right-color: #ffa94d; }
+.home .streak3 .streak2 { position: relative; padding-top: 22px; }
+.streak3-num { position: absolute; top: 12px; right: 16px; font-size: 46px; font-weight: 900; line-height: 1; color: #e8962a; letter-spacing: -.02em; }
+.streak3-num small { margin-left: 3px; font-size: 19px; font-weight: 900; color: #c0832e; }
+.streak3:not(.on) .streak3-num { font-size: 14px; top: 16px; }
+.streak3:not(.on) .streak3-num small { font-size: 14px; color: var(--muted); font-weight: 800; margin: 0; }
+.streak3.on .streak2-paws { margin-top: 26px; }
+.streak3:not(.on) .streak2-paws { margin-top: 22px; }
+.home .streak3 { margin-top: 0; }

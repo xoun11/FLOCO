@@ -114,11 +114,13 @@ export function Home({ go }: { go: (t: Tab) => void }) {
   return (
     <div className="tab-panel home live">
       {/* 연속 출석: 큰 숫자 + 발자국 7개 (2026-11-29 보영: 눈에 띄게) */}
-      <section className={`streak2 ${streak > 0 ? 'on' : ''}`}>
-        <div className="streak2-top">
-          <img className="streak2-cat" src={ART[streak > 0 ? 't_happy' : 'sit']} alt="" />
-          <span className="streak2-label">연속 출석</span>
-          <b>
+      <section className={`streak3 ${streak > 0 ? 'on' : ''}`}>
+        <div className="streak3-head">
+          <img className="streak3-cat" src={ART[streak > 0 ? 't_happy' : 'sit']} alt="" />
+          <span className="streak3-label">연속 출석</span>
+        </div>
+        <div className="streak2">
+          <b className="streak3-num">
             {streak > 0 ? (
               <>
                 {streak}
@@ -128,7 +130,6 @@ export function Home({ go }: { go: (t: Tab) => void }) {
               <small>오늘 첫 발자국을 찍어요</small>
             )}
           </b>
-        </div>
         <span className="streak2-paws">
           {Array.from({ length: 7 }, (_, i) => {
             const n = Math.min(streak, 7)
@@ -146,6 +147,7 @@ export function Home({ go }: { go: (t: Tab) => void }) {
             )
           })}
         </span>
+        </div>
       </section>
 
       {/* 오늘 할 일 (예전 '지금 할 일' 카드와 합침) */}
