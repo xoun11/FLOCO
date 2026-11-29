@@ -113,13 +113,31 @@ export function Home({ go }: { go: (t: Tab) => void }) {
 
   return (
     <div className="tab-panel home live">
-      {/* 연속 출석: 고양이 발자국 7개 */}
-      <section className="streak-row">
-        <b>{streak > 0 ? <>{streak}일째 <span>같이 하는 중</span></> : <span>오늘 할 일로 첫 발자국을 찍어요</span>}</b>
-        <span className="streak-paws">
-          {Array.from({ length: 7 }, (_, i) => (
-            <img key={i} className={i < Math.min(streak, 7) ? 'on' : ''} src={ART.i_paw} alt="" />
-          ))}
+      {/* 연속 출석: 큰 숫자 + 발자국 7개 (2026-11-29 보영: 눈에 띄게) */}
+      <section className={`streak2 ${streak > 0 ? 'on' : ''}`}>
+        <div className="streak2-top">
+          <span className="streak2-label">연속 출석</span>
+          <b>
+            {streak > 0 ? (
+              <>
+                {streak}
+                <small>일째</small>
+              </>
+            ) : (
+              <small>오늘 첫 발자국을 찍어요</small>
+            )}
+          </b>
+        </div>
+        <span className="streak2-paws">
+          {Array.from({ length: 7 }, (_, i) => {
+            const n = Math.min(streak, 7)
+            return (
+              <span key={i} className={i < n ? 'on' : i === n ? 'next' : ''}>
+                <img src={ART.i_paw} alt="" />
+                <small>{i + 1}일</small>
+              </span>
+            )
+          })}
         </span>
       </section>
 

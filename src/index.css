@@ -12413,3 +12413,20 @@ label.set2-row:active {
 /* 기념 카드 칸: 두 줄 격자 */
 .wa .wa-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; scroll-snap-type: none; }
 .wa .wa-card { width: auto; }
+
+/* 홈 연속 출석 크게 (2026-11-29) */
+.home .streak2 { display: grid; gap: 14px; padding: 16px 16px 14px; border-radius: 22px; background: #fff; box-shadow: var(--card-shadow); }
+.home .streak2.on { background: linear-gradient(180deg, #fff6d9 0%, #fff 75%); }
+.streak2-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.streak2-label { font-size: 15px; font-weight: 900; color: var(--ink); }
+.streak2-top b { font-size: 34px; font-weight: 900; line-height: 1; color: #e8962a; letter-spacing: -.02em; }
+.streak2-top b small { margin-left: 3px; font-size: 16px; font-weight: 900; color: #c0832e; }
+.streak2:not(.on) .streak2-top b small { margin: 0; font-size: 14px; color: var(--muted); }
+.streak2-paws { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.streak2-paws > span { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.streak2-paws img { width: 100%; max-width: 44px; aspect-ratio: 1; padding: 8px; border-radius: 50%; background: #eef2f7; object-fit: contain; filter: grayscale(1); opacity: .45; box-sizing: border-box; }
+.streak2-paws .on img { background: #ffd977; filter: none; opacity: 1; box-shadow: 0 3px 8px rgba(232,150,42,.3); }
+.streak2-paws .next img { opacity: .8; background: #fff; box-shadow: 0 0 0 2px #ffd977 inset; animation: streakNext 1.6s ease-in-out infinite; }
+@keyframes streakNext { 50% { transform: scale(1.08); } }
+.streak2-paws small { font-size: 11px; font-weight: 800; color: var(--muted); }
+.streak2-paws .on small { color: #c0832e; }
