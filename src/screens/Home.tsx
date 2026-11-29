@@ -117,7 +117,18 @@ export function Home({ go }: { go: (t: Tab) => void }) {
       <section className={`streak3 ${streak > 0 ? 'on' : ''}`}>
         <div className="streak3-head">
           <img className="streak3-cat" src={ART[streak > 0 ? 't_happy' : 'sit']} alt="" />
-          <span className="streak3-label">연속 출석</span>
+          <span className="streak3-label">
+            <svg className="sl-paw" viewBox="0 0 48 48" aria-hidden>
+              <ellipse cx="11" cy="20" rx="5" ry="6.5" transform="rotate(-18 11 20)" />
+              <ellipse cx="19.5" cy="11.5" rx="5" ry="6.8" transform="rotate(-6 19.5 11.5)" />
+              <ellipse cx="28.5" cy="11.5" rx="5" ry="6.8" transform="rotate(6 28.5 11.5)" />
+              <ellipse cx="37" cy="20" rx="5" ry="6.5" transform="rotate(18 37 20)" />
+              <path d="M24 22c-6.5 0-12.5 7-12.5 12.2 0 4.1 3.2 6.3 6.6 6.3 2.4 0 3.9-1.2 5.9-1.2s3.5 1.2 5.9 1.2c3.4 0 6.6-2.2 6.6-6.3C36.5 29 30.5 22 24 22Z" />
+            </svg>
+            <span className="sl-text">연속 출석</span>
+            <i className="sl-spark s1" />
+            <i className="sl-spark s2" />
+          </span>
         </div>
         <div className="streak2">
           <b className="streak3-num">

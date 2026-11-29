@@ -12474,3 +12474,17 @@ label.set2-row:active {
 .streak3 .streak2-paws svg { max-width: 54px; }
 .streak3 .streak2-paws small { font-size: 13px; }
 .streak3:not(.on) .streak2-paws { margin-top: 8px; }
+
+/* '연속 출석' 말풍선 꾸미기 (2026-11-29, 글꼴은 SUIT 그대로) */
+.streak3-label { display: inline-flex; align-items: center; gap: 6px; padding: 8px 18px 8px 12px; border: 2.5px solid #fff; background: linear-gradient(135deg, #eaf3ff, #d9e9ff); box-shadow: 0 4px 0 #b9d2f2, 0 6px 14px rgba(40,60,100,.14); }
+.streak3-label::after { border-right-color: #fff; left: -8px; }
+.sl-paw { width: 22px; height: 22px; fill: #8fb4e6; flex: none; transform: rotate(-12deg); }
+.sl-text { font-size: 20px; font-weight: 900; letter-spacing: .02em; color: #3f6fb5; text-shadow: 0 1.5px 0 #fff; }
+.streak3.on .streak3-label { background: linear-gradient(135deg, #ffcf6e 0%, #ffa94d 55%, #ff8f7a 100%); box-shadow: 0 4px 0 #e0803a, 0 6px 14px rgba(232,128,58,.3); }
+.streak3.on .sl-paw { fill: #fff; }
+.streak3.on .sl-text { color: #fff; text-shadow: 0 2px 0 #d9702f; }
+.sl-spark { position: absolute; width: 12px; height: 12px; background: #ffd24d; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation: slTwinkle 1.8s ease-in-out infinite; }
+.sl-spark.s1 { top: -7px; right: 6px; }
+.sl-spark.s2 { bottom: -5px; right: -6px; width: 9px; height: 9px; animation-delay: .9s; }
+.streak3:not(.on) .sl-spark { background: #a9c7ef; }
+@keyframes slTwinkle { 0%,100% { transform: scale(.6) rotate(0); opacity: .5; } 50% { transform: scale(1.15) rotate(20deg); opacity: 1; } }
