@@ -197,7 +197,7 @@ export function Playground({
     if (walking) return
     setHopping(true)
     window.setTimeout(() => setHopping(false), 460)
-    if (['sleep', 'bed', 'blanket'].includes(pose)) return say('sleepy')
+    if (['sleep', 'bed', 'blanket'].includes(pose)) return // 자는 중엔 zzz 말풍선 없이 살짝만 반응
     if (hungry) {
       say('wow')
       return stay('sit', 2500)
@@ -254,7 +254,7 @@ export function Playground({
           if (face) return <img key={face.key} className="mood-bb pop" src={ART[BB[face.f]]} alt="" />
           if (walking) return null
           if (talk && !ask) return <span className="say talk">{talk}</span>
-          if (['sleep', 'bed', 'blanket'].includes(pose)) return <img className="mood-bb" src={ART.bb_zzz} alt="자는 중" />
+          if (['sleep', 'bed', 'blanket'].includes(pose)) return null // 자는 중: 그림에 zzz가 있어서 말풍선은 안 띄움 (2026-11-30 보영)
           if (hungry)
             return (
               <span className="mood-bb need" aria-label="배고파요">
