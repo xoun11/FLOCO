@@ -1,4 +1,4 @@
-// 길드 멤버 얼굴: 나는 내가 꾸민 프로필, 친구들은 각자 다른 품종 고양이 (캐릭터 시트)
+// 길드 멤버 얼굴: 각자 설정에서 고른 프로필 사진 (친구 것은 Member.avatar로 길드에 같이 저장). 안 고른 친구는 품종 고양이.
 import type { AvatarLook, Guild } from '../types'
 import { useGame } from '../store'
 import { ART } from './CatView'
@@ -30,6 +30,7 @@ export function AvatarView({ look, size = 28 }: { look: AvatarLook; size?: numbe
 export function Avatar({ g, id, size = 28 }: { g: Guild; id: string; size?: number }) {
   const s = useGame()
   const m = g.members.find((x) => x.id === id)
-  const look = m?.isMe ? (s.user?.avatar ?? DEFAULT_LOOK) : { art: breedOf(g, id), bg: '#eef4fb' }
+  // 나는 내 프로필, 친구는 친구가 설정에서 고른 프로필(길드에 저장된 것), 없으면 품종 그림
+  const look = m?.isMe ? (s.user?.avatar ?? DEFAULT_LOOK) : (m?.avatar ?? { art: breedOf(g, id), bg: '#eef4fb' })
   return <AvatarView look={look} size={size} />
 }

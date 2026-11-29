@@ -12469,3 +12469,8 @@ label.set2-row:active {
 .streak3.on .streak2-paws { margin-top: 26px; }
 .streak3:not(.on) .streak2-paws { margin-top: 22px; }
 .home .streak3 { margin-top: 0; }
+/* 발자국 더 크게 (2026-11-29) */
+.streak3 .streak2-paws { gap: 0; margin-left: -4px; margin-right: -4px; }
+.streak3 .streak2-paws svg { max-width: 54px; }
+.streak3 .streak2-paws small { font-size: 13px; }
+.streak3:not(.on) .streak2-paws { margin-top: 8px; }

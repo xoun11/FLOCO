@@ -133,6 +133,9 @@ function migrate(raw: Partial<GameState>): GameState {
       createdAt: g.createdAt ?? s.user?.joinedAt ?? Date.now(),
       cat: { ...g.cat, breed: g.cat.breed ?? 'calico', clean: g.cat.clean ?? 80, equipped: g.cat.equipped.filter((id) => itemOf(id) && (OUTFIT_OPEN || itemOf(id)?.slot !== 'outfit')) },
     }
+    // 내 프로필 사진을 길드 멤버 기록에도 (친구 화면에서 보이게)
+    const av = s.user?.avatar
+    if (av) s.guild = { ...s.guild!, members: s.guild!.members.map((m) => (m.isMe && JSON.stringify(m.avatar) !== JSON.stringify(av) ? { ...m, avatar: av } : m)) }
   }
   return s
 }
@@ -643,8 +646,13 @@ export const actions = {
     set((s) => (s.user ? { ...s, user: { ...s.user, survey } } : s))
   },
 
+  // 프로필 사진: 내 정보 + 길드 멤버 기록에도 같이 저장 (친구 화면 길드에서도 내가 고른 사진으로 보이게, 2026-11-29)
   setAvatar(avatar: AvatarLook) {
-    set((s) => (s.user ? { ...s, user: { ...s.user, avatar } } : s))
+    set((s) =>
+      s.user
+        ? { ...s, user: { ...s.user, avatar }, guild: s.guild ? { ...s.guild, members: s.guild.members.map((m) => (m.isMe ? { ...m, avatar } : m)) } : s.guild }
+        : s,
+    )
   },
 
   updateProfile(nickname: string, grade: string) {

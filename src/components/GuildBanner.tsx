@@ -2,7 +2,7 @@
 import { useState } from 'react'
 import { actions } from '../store'
 import { ART } from './CatView'
-import { Mate } from './Mate'
+import { Avatar } from './Avatar'
 import type { Guild, GuildLook } from '../types'
 
 // 길드 마당 배경 = 보영이 준 고해상도 장소 그림 (2026-11-25, 예전 작은 그림 6장 대신)
@@ -23,7 +23,7 @@ export const lookOf = (g: Guild): GuildLook => {
 }
 export const themeArt = (id: string) => ART[(GUILD_THEMES.find((t) => t.id === id) ?? GUILD_THEMES[0]).art]
 
-// 길드 맨 위 배너 (2026-11-29 보영: 처음처럼 꾸미기 + 이름·구성원 크게). 친구는 고양이 그림 대신 Mate(고양이는 길드당 한 마리).
+// 길드 맨 위 배너 (2026-11-29 보영: 처음처럼 꾸미기 + 이름·구성원 크게). 구성원은 각자 설정에서 고른 프로필 사진.
 export function GuildBanner({ g, days }: { g: Guild; days: number }) {
   const [edit, setEdit] = useState(false)
   const look = lookOf(g)
@@ -48,7 +48,7 @@ export function GuildBanner({ g, days }: { g: Guild; days: number }) {
           <ul className="gb3-members">
             {g.members.map((m) => (
               <li key={m.id} className={m.isMe ? 'me' : ''}>
-                <Mate g={g} id={m.id} size={44} />
+                <Avatar g={g} id={m.id} size={44} />
                 <b>{m.isMe ? '나' : m.nickname}</b>
               </li>
             ))}

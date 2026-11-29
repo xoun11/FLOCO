@@ -1,11 +1,11 @@
 // 길드 (2026-11-29): 꾸미는 배너(커버·이름·구성원) → [함께하기 | 이야기 | 기념 카드]
 // 함께하기 = 고양이 돌보러 가기 → 이번 주 같이 하기 → 의견 부탁 → 친구들의 발자국 → 친구 카드·응원 (피크민 문서 10번 순서)
-// 고양이는 길드당 한 마리. 길드 화면에서 친구는 고양이 그림이 아니라 이름 첫 글자 동그라미(Mate).
+// 고양이는 길드당 한 마리(돌보러 가기 배너). 친구 얼굴은 각자 설정에서 고른 프로필 사진(Avatar, Member.avatar).
 import { useEffect, useState } from 'react'
 import { actions, memberName, today, useGame } from '../store'
 import { tickerOf } from '../data/market'
 import { ART } from '../components/CatView'
-import { Mate } from '../components/Mate'
+import { Avatar } from '../components/Avatar'
 import { GuildYard } from '../components/GuildYard'
 import { GuildBanner } from '../components/GuildBanner'
 import { WeekQuest } from '../components/WeekQuest'
@@ -162,7 +162,7 @@ export function GuildScreen({ go }: { go?: (t: Tab) => void }) {
             <section className="asks">
               {asks.map((p) => (
                 <button key={p.id} className="ask-card" onClick={() => go?.('invest')}>
-                  <Mate g={g} id={p.proposerId} size={40} />
+                  <Avatar g={g} id={p.proposerId} size={40} />
                   <span className="grow">
                     <small>의견 부탁 · {Math.max(1, Math.ceil((p.ask!.until - Date.now()) / 86_400_000))}일 남음</small>
                     <b>
@@ -187,7 +187,7 @@ export function GuildScreen({ go }: { go?: (t: Tab) => void }) {
               const t = todayOf(m.id)
               return (
                 <div key={m.id} className={`squad-card ${m.isMe ? 'me' : ''}`}>
-                  <Mate g={g} id={m.id} size={52} />
+                  <Avatar g={g} id={m.id} size={52} />
                   <b>{m.isMe ? '나' : m.nickname}</b>
                   <small>{t || '·'}</small>
                   {!m.isMe && (
@@ -215,7 +215,7 @@ export function GuildScreen({ go }: { go?: (t: Tab) => void }) {
           {writing ? (
             <section className="cm-compose">
               <div className="cm-compose-row">
-                <Mate g={g} id={myId} size={38} />
+                <Avatar g={g} id={myId} size={38} />
                 <textarea autoFocus value={draft} maxLength={140} rows={3} onChange={(e) => setDraft(e.target.value)} placeholder="길드 친구들에게 이야기해요" />
               </div>
               <div className="cm-topics">
@@ -244,7 +244,7 @@ export function GuildScreen({ go }: { go?: (t: Tab) => void }) {
             </section>
           ) : (
             <button className="cm-compose-mini" onClick={() => setWriting(true)}>
-              <Mate g={g} id={myId} size={32} />
+              <Avatar g={g} id={myId} size={32} />
               <span>길드 친구들에게 이야기해요</span>
               <i>✏️</i>
             </button>
@@ -322,7 +322,7 @@ function PostCard({ p, myId }: { p: Post; myId: string }) {
   return (
     <li className="cm-post-card">
       <div className="cm-post-head">
-        <Mate g={g} id={p.memberId} size={36} />
+        <Avatar g={g} id={p.memberId} size={36} />
         <div className="grow">
           <b>{memberName(g, p.memberId)}</b>
           <small>
@@ -342,7 +342,7 @@ function PostCard({ p, myId }: { p: Post; myId: string }) {
         <div className="cm-comments">
           {(open ? comments : comments.slice(-1)).map((c) => (
             <div key={c.id} className="cm-comment">
-              <Mate g={g} id={c.memberId} size={24} />
+              <Avatar g={g} id={c.memberId} size={24} />
               <p>
                 <b>{memberName(g, c.memberId)}</b> {c.text}
               </p>
@@ -384,7 +384,7 @@ function TradeCard({ p, side, first, myId, onTalk }: { p: Proposal; side: 'buy' 
   return (
     <li className={`cm-trade ${side}`}>
       <div className="cm-post-head">
-        <Mate g={g} id={p.proposerId} size={36} />
+        <Avatar g={g} id={p.proposerId} size={36} />
         <div className="grow">
           <b>
             {memberName(g, p.proposerId)}
@@ -439,7 +439,7 @@ function RetroCard({ r }: { r: Retro }) {
   return (
     <li className="cm-retro">
       <div className="cm-post-head">
-        <Mate g={g} id={r.authorId} size={34} />
+        <Avatar g={g} id={r.authorId} size={34} />
         <div className="grow">
           <b>{memberName(g, r.authorId)}님의 돌아보기</b>
           <small>

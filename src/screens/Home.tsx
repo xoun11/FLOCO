@@ -126,9 +126,7 @@ export function Home({ go }: { go: (t: Tab) => void }) {
                 {streak}
                 <small>일째</small>
               </>
-            ) : (
-              <small>오늘 첫 발자국을 찍어요</small>
-            )}
+            ) : null}
           </b>
         <span className="streak2-paws">
           {Array.from({ length: 7 }, (_, i) => {
@@ -188,10 +186,13 @@ export function Home({ go }: { go: (t: Tab) => void }) {
             {tickerOf(r.ticker).name} 팔았어요 · 같이 돌아보기 +{RULES.exp.retro} ›
           </button>
         )}
-        <button className={`btn btn-primary btn-block cl-reward ${doneCount === 3 && !d.claimed ? 'ready' : ''}`} disabled={doneCount < 3 || d.claimed} onClick={actions.claimDaily}>
-          <img src={ART.i_cake} alt="" aria-hidden />
-          {d.claimed ? '오늘 출석 보상 받았어요' : `다 하면 출석 보상 · 코인 +${RULES.dailyReward}`}
-        </button>
+        {/* 출석 보상: 다 했을 때만 버튼이 나타남 (안내 문구는 없앰, 2026-11-29) */}
+        {doneCount === 3 && !d.claimed && (
+          <button className="btn btn-primary btn-block cl-reward ready" onClick={actions.claimDaily}>
+            <img src={ART.i_cake} alt="" aria-hidden />
+            출석 보상 받기
+          </button>
+        )}
       </section>
 
       {/* 오늘의 질문 (OX 하나) */}
@@ -199,7 +200,6 @@ export function Home({ go }: { go: (t: Tab) => void }) {
         <section className="card quiz-card">
           <div className="card-row">
             <h3 className="card-title">오늘의 질문</h3>
-            <small className="quiz-coin">맞히면 코인 +{RULES.quizReward}</small>
           </div>
           <p className="quiz-q">{quiz.q}</p>
           {!d.quiz ? (
