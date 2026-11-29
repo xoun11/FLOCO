@@ -12388,3 +12388,28 @@ label.set2-row:active {
 .squad2 .squad-card .mate { margin-bottom: 4px; }
 .squad2 .squad-card small { min-height: 1.3em; }
 .cm-compose-mini > .mate, .cm-compose-row > .mate, .ask-card > .mate { flex: none !important; }
+
+/* 길드 11-29: 꾸미는 배너(이름·구성원 크게) + 세 칸 나누기 */
+.gb3 { position: relative; border-radius: 26px; overflow: hidden; background: #fff; box-shadow: var(--card-shadow); }
+.gb3-cover { position: relative; height: 150px; }
+.gb3-cover img { width: 100%; height: 100%; object-fit: cover; object-position: center 70%; display: block; }
+.gb3-edit { position: absolute; top: 12px; right: 12px; border: 0; padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,.92); box-shadow: 0 3px 10px rgba(40,60,100,.15); font-size: 13px; font-weight: 900; color: var(--ink); cursor: pointer; }
+.gb3-body { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 16px 18px; }
+.gb3-emblem { margin-top: -38px; width: 76px; height: 76px; border-radius: 50%; background: #fff; box-shadow: 0 4px 14px rgba(30,40,80,.18); display: grid; place-items: center; }
+.gb3-emblem img { width: 50px; height: 50px; object-fit: contain; }
+.gb3 h1 { margin: 10px 0 0; font-size: 26px; font-weight: 900; letter-spacing: -.02em; color: var(--ink); line-height: 1.2; word-break: keep-all; text-wrap: balance; }
+.gb3-motto { margin: 6px 0 0; font-size: 14.5px; font-weight: 700; color: var(--sub); word-break: keep-all; }
+.gb3-meta { margin-top: 6px; font-size: 12.5px; font-weight: 800; color: #8aa3c4; }
+.gb3-members { list-style: none; margin: 14px 0 0; padding: 0; display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; }
+.gb3-members li { display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 48px; }
+.gb3-members b { font-size: 13px; font-weight: 900; color: var(--ink); max-width: 64px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gb3-members li.me .mate { box-shadow: 0 0 0 2.5px #fff, 0 0 0 5px var(--blue); }
+
+.gseg { position: sticky; top: 0; z-index: 30; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border-radius: 16px; background: rgba(255,255,255,.7); backdrop-filter: blur(8px); box-shadow: var(--card-shadow); }
+.gseg button { position: relative; border: 0; background: none; padding: 11px 4px; border-radius: 12px; font-size: 15px; font-weight: 900; color: var(--muted); cursor: pointer; }
+.gseg button.on { background: #fff; color: var(--ink); box-shadow: 0 2px 8px rgba(40,60,100,.12); }
+.gseg button i { position: absolute; top: 5px; right: 10px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--pink); color: #fff; font-style: normal; font-size: 11px; font-weight: 900; display: grid; place-items: center; }
+
+/* 기념 카드 칸: 두 줄 격자 */
+.wa .wa-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; scroll-snap-type: none; }
+.wa .wa-card { width: auto; }

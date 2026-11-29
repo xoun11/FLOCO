@@ -1,4 +1,5 @@
-// 길드 (2026-11-27, 피크민 벤치마크 문서 10번 순서): ① 길드 이름 + 같이 키우는 고양이 한 마리 → ② 이번 주 같이 하기 → ③ 의견 부탁 → ④ 친구들의 발자국 → ⑤ 친구 카드·응원 → ⑥ 이야기 → ⑦ 지난 주 협동 기록
+// 길드 (2026-11-29): 꾸미는 배너(커버·이름·구성원) → [함께하기 | 이야기 | 기념 카드]
+// 함께하기 = 고양이 돌보러 가기 → 이번 주 같이 하기 → 의견 부탁 → 친구들의 발자국 → 친구 카드·응원 (피크민 문서 10번 순서)
 // 고양이는 길드당 한 마리. 길드 화면에서 친구는 고양이 그림이 아니라 이름 첫 글자 동그라미(Mate).
 import { useEffect, useState } from 'react'
 import { actions, memberName, today, useGame } from '../store'
@@ -6,6 +7,7 @@ import { tickerOf } from '../data/market'
 import { ART } from '../components/CatView'
 import { Mate } from '../components/Mate'
 import { GuildYard } from '../components/GuildYard'
+import { GuildBanner } from '../components/GuildBanner'
 import { WeekQuest } from '../components/WeekQuest'
 import { Footprints } from '../components/Footprints'
 import { WeekAlbum } from '../components/WeekAlbum'
@@ -31,6 +33,7 @@ export function GuildScreen({ go }: { go?: (t: Tab) => void }) {
   const s = useGame()
   const g = s.guild!
   const [invite, setInvite] = useState(false)
+  const [sec, setSec] = useState<'together' | 'story' | 'album'>('together')
   const filter = 'all' as 'all' | Topic
   const [draft, setDraft] = useState('')
   const [topic, setTopic] = useState<Topic>('chat')
@@ -127,133 +130,157 @@ export function GuildScreen({ go }: { go?: (t: Tab) => void }) {
 
   return (
     <div className="tab-panel">
-      {/* ① 길드 이름 + 같이 키우는 고양이 (돌보러 가기) */}
-      <GuildYard />
+      {/* 길드 배너: 커버 그림 · 문장 · 이름 · 구성원 (꾸미기) */}
+      <GuildBanner g={g} days={Math.max(1, Math.floor((Date.now() - g.createdAt) / 86_400_000) + 1)} />
 
-      {/* ② 이번 주 같이 하기 */}
-      <WeekQuest />
-
-      {/* ③ 나한테 온 의견 부탁 */}
-      {asks.length > 0 && (
-        <section className="asks">
-          {asks.map((p) => (
-            <button key={p.id} className="ask-card" onClick={() => go?.('invest')}>
-              <Mate g={g} id={p.proposerId} size={40} />
-              <span className="grow">
-                <small>의견 부탁 · {Math.max(1, Math.ceil((p.ask!.until - Date.now()) / 86_400_000))}일 남음</small>
-                <b>
-                  {memberName(g, p.proposerId)}
-                  {iGa(memberName(g, p.proposerId))} 내 판단을 봐 달래요
-                </b>
-                {p.reasons?.[0] && <q>{p.reasons[0]}</q>}
-              </span>
-              <em>의견 남기기 ›</em>
-            </button>
-          ))}
-        </section>
-      )}
-
-      {/* ④ 친구들의 발자국 */}
-      <Footprints />
-
-      {/* ⑤ 친구 카드 · 응원 */}
-      <section className="squad squad2">
-        {g.members.map((m) => {
-          const cheered = g.cheers[`${myId}>${m.id}`] === today()
-          const t = todayOf(m.id)
-          return (
-            <div key={m.id} className={`squad-card ${m.isMe ? 'me' : ''}`}>
-              <Mate g={g} id={m.id} size={52} />
-              <b>{m.isMe ? '나' : m.nickname}</b>
-              <small>{t || '·'}</small>
-              {!m.isMe && (
-                <button className={`squad-cheer ${cheered ? 'done' : ''}`} aria-label={`${m.nickname} 응원하기`} onClick={() => flash(actions.cheer(m.id) ?? `${m.nickname}에게 응원을 보냈어요`)}>
-                  <img src={ART.i_heart} alt="" />
-                </button>
-              )}
-            </div>
-          )
-        })}
-        {g.members.length < 5 && (
-          <button className="squad-card add" onClick={() => setInvite(true)}>
-            <span>＋</span>
-            <b>친구 부르기</b>
-            <small>최대 5명</small>
+      {/* 세 칸으로 나눔 (2026-11-29 보영) */}
+      <nav className="gseg">
+        {(
+          [
+            ['together', '함께하기'],
+            ['story', '이야기'],
+            ['album', '기념 카드'],
+          ] as const
+        ).map(([id, label]) => (
+          <button key={id} className={sec === id ? 'on' : ''} onClick={() => setSec(id)}>
+            {label}
+            {id === 'together' && asks.length > 0 && <i>{asks.length}</i>}
           </button>
-        )}
-      </section>
+        ))}
+      </nav>
 
-      {/* ⑥ 글쓰기와 소식 */}
-      <h3 className="g-sec">이야기</h3>
-      {/* 글쓰기 */}
-      {writing ? (
-        <section className="cm-compose">
-          <div className="cm-compose-row">
-            <Mate g={g} id={myId} size={38} />
-            <textarea autoFocus value={draft} maxLength={140} rows={3} onChange={(e) => setDraft(e.target.value)} placeholder="길드 친구들에게 이야기해요" />
-          </div>
-          <div className="cm-topics">
-            {TOPICS.map((t) => (
-              <button key={t.id} className={topic === t.id ? 'on' : ''} onClick={() => setTopic(t.id)}>
-                {t.label}
+      {sec === 'together' && (
+        <>
+          {/* 같이 키우는 고양이 (돌보러 가기) */}
+          <GuildYard />
+
+          {/* ② 이번 주 같이 하기 */}
+          <WeekQuest />
+
+          {/* ③ 나한테 온 의견 부탁 */}
+          {asks.length > 0 && (
+            <section className="asks">
+              {asks.map((p) => (
+                <button key={p.id} className="ask-card" onClick={() => go?.('invest')}>
+                  <Mate g={g} id={p.proposerId} size={40} />
+                  <span className="grow">
+                    <small>의견 부탁 · {Math.max(1, Math.ceil((p.ask!.until - Date.now()) / 86_400_000))}일 남음</small>
+                    <b>
+                      {memberName(g, p.proposerId)}
+                      {iGa(memberName(g, p.proposerId))} 내 판단을 봐 달래요
+                    </b>
+                    {p.reasons?.[0] && <q>{p.reasons[0]}</q>}
+                  </span>
+                  <em>의견 남기기 ›</em>
+                </button>
+              ))}
+            </section>
+          )}
+
+          {/* ④ 친구들의 발자국 */}
+          <Footprints />
+
+          {/* ⑤ 친구 카드 · 응원 */}
+          <section className="squad squad2">
+            {g.members.map((m) => {
+              const cheered = g.cheers[`${myId}>${m.id}`] === today()
+              const t = todayOf(m.id)
+              return (
+                <div key={m.id} className={`squad-card ${m.isMe ? 'me' : ''}`}>
+                  <Mate g={g} id={m.id} size={52} />
+                  <b>{m.isMe ? '나' : m.nickname}</b>
+                  <small>{t || '·'}</small>
+                  {!m.isMe && (
+                    <button className={`squad-cheer ${cheered ? 'done' : ''}`} aria-label={`${m.nickname} 응원하기`} onClick={() => flash(actions.cheer(m.id) ?? `${m.nickname}에게 응원을 보냈어요`)}>
+                      <img src={ART.i_heart} alt="" />
+                    </button>
+                  )}
+                </div>
+              )
+            })}
+            {g.members.length < 5 && (
+              <button className="squad-card add" onClick={() => setInvite(true)}>
+                <span>＋</span>
+                <b>친구 부르기</b>
+                <small>최대 5명</small>
               </button>
-            ))}
-          </div>
-          <div className="cm-compose-foot">
-            <small>{draft.length}/140</small>
-            <span className="grow" />
-            <button
-              className="cm-cancel"
-              onClick={() => {
-                setWriting(false)
-                setDraft('')
-              }}
-            >
-              취소
-            </button>
-            <button className="cm-post" disabled={!draft.trim()} onClick={post}>
-              올리기
-            </button>
-          </div>
-        </section>
-      ) : (
-        <button className="cm-compose-mini" onClick={() => setWriting(true)}>
-          <Mate g={g} id={myId} size={32} />
-          <span>길드 친구들에게 이야기해요</span>
-          <i>✏️</i>
-        </button>
+            )}
+          </section>
+        </>
       )}
 
-      <ul className="cm-feed">
-        {items.length === 0 && <li className="cm-empty">아직 글이 없어요. 첫 글을 남겨볼까요?</li>}
-        {items.map((it) =>
-          it.kind === 'post' ? (
-            <PostCard key={it.p.id} p={it.p} myId={myId} />
-          ) : it.kind === 'trade' ? (
-            <TradeCard
-              key={it.p.id + it.side}
-              p={it.p}
-              side={it.side}
-              first={it.side === 'buy' && it.p.id === firstBuyId}
-              myId={myId}
-              onTalk={() => {
-                setTopic('invest')
-                setWriting(true)
-                setDraft(`[${tickerOf(it.p.ticker).name}] `)
-                window.scrollTo({ top: 0 })
-                document.querySelector('.app-main')?.scrollTo({ top: 0, behavior: 'smooth' })
-              }}
-            />
-          ) : it.kind === 'retro' ? (
-            <RetroCard key={it.r.id} r={it.r} />
+      {sec === 'story' && (
+        <>
+          {/* 글쓰기 */}
+          {writing ? (
+            <section className="cm-compose">
+              <div className="cm-compose-row">
+                <Mate g={g} id={myId} size={38} />
+                <textarea autoFocus value={draft} maxLength={140} rows={3} onChange={(e) => setDraft(e.target.value)} placeholder="길드 친구들에게 이야기해요" />
+              </div>
+              <div className="cm-topics">
+                {TOPICS.map((t) => (
+                  <button key={t.id} className={topic === t.id ? 'on' : ''} onClick={() => setTopic(t.id)}>
+                    {t.label}
+                  </button>
+                ))}
+              </div>
+              <div className="cm-compose-foot">
+                <small>{draft.length}/140</small>
+                <span className="grow" />
+                <button
+                  className="cm-cancel"
+                  onClick={() => {
+                    setWriting(false)
+                    setDraft('')
+                  }}
+                >
+                  취소
+                </button>
+                <button className="cm-post" disabled={!draft.trim()} onClick={post}>
+                  올리기
+                </button>
+              </div>
+            </section>
           ) : (
-            <CelebrateCard key={it.f.id} f={it.f} />
-          ),
-        )}
-      </ul>
+            <button className="cm-compose-mini" onClick={() => setWriting(true)}>
+              <Mate g={g} id={myId} size={32} />
+              <span>길드 친구들에게 이야기해요</span>
+              <i>✏️</i>
+            </button>
+          )}
 
-      {/* ⑦ 지난 주 협동 기록 */}
-      <WeekAlbum />
+          <ul className="cm-feed">
+            {items.length === 0 && <li className="cm-empty">아직 글이 없어요. 첫 글을 남겨볼까요?</li>}
+            {items.map((it) =>
+              it.kind === 'post' ? (
+                <PostCard key={it.p.id} p={it.p} myId={myId} />
+              ) : it.kind === 'trade' ? (
+                <TradeCard
+                  key={it.p.id + it.side}
+                  p={it.p}
+                  side={it.side}
+                  first={it.side === 'buy' && it.p.id === firstBuyId}
+                  myId={myId}
+                  onTalk={() => {
+                    setTopic('invest')
+                    setWriting(true)
+                    setDraft(`[${tickerOf(it.p.ticker).name}] `)
+                    window.scrollTo({ top: 0 })
+                    document.querySelector('.app-main')?.scrollTo({ top: 0, behavior: 'smooth' })
+                  }}
+                />
+              ) : it.kind === 'retro' ? (
+                <RetroCard key={it.r.id} r={it.r} />
+              ) : (
+                <CelebrateCard key={it.f.id} f={it.f} />
+              ),
+            )}
+          </ul>
+        </>
+      )}
+
+      {sec === 'album' && <WeekAlbum />}
 
       {invite && (
         <div className="ask-layer" onClick={() => setInvite(false)}>

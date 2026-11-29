@@ -2,7 +2,7 @@
 import { useState } from 'react'
 import { actions } from '../store'
 import { ART } from './CatView'
-import { Avatar } from './Avatar'
+import { Mate } from './Mate'
 import type { Guild, GuildLook } from '../types'
 
 // 길드 마당 배경 = 보영이 준 고해상도 장소 그림 (2026-11-25, 예전 작은 그림 6장 대신)
@@ -23,38 +23,36 @@ export const lookOf = (g: Guild): GuildLook => {
 }
 export const themeArt = (id: string) => ART[(GUILD_THEMES.find((t) => t.id === id) ?? GUILD_THEMES[0]).art]
 
+// 길드 맨 위 배너 (2026-11-29 보영: 처음처럼 꾸미기 + 이름·구성원 크게). 친구는 고양이 그림 대신 Mate(고양이는 길드당 한 마리).
 export function GuildBanner({ g, days }: { g: Guild; days: number }) {
   const [edit, setEdit] = useState(false)
   const look = lookOf(g)
   return (
     <>
-      <header className="gb2">
-        <div className="gb2-cover">
+      <header className="gb3">
+        <div className="gb3-cover">
           <img src={themeArt(look.theme)} alt="" />
-          <button className="gb-edit" onClick={() => setEdit(true)}>
-            🎨 꾸미기
+          <button className="gb3-edit" onClick={() => setEdit(true)}>
+            꾸미기
           </button>
         </div>
-        <div className="gb2-body">
-          <span className="gb-emblem">
+        <div className="gb3-body">
+          <span className="gb3-emblem">
             <img src={ART[look.emblem]} alt="" />
           </span>
-          <div className="gb2-text">
-            <h1>
-              {g.name}
-            </h1>
-            {look.motto && <p className="gb2-motto">{look.motto}</p>}
-          </div>
-          <div className="gb2-meta">
-            <span className="head-avatars">
-              {g.members.slice(0, 5).map((m) => (
-                <Avatar key={m.id} g={g} id={m.id} size={26} />
-              ))}
-            </span>
-            <small>
-              {g.members.length}/5명 · D+{days}
-            </small>
-          </div>
+          <h1>{g.name}</h1>
+          {look.motto && <p className="gb3-motto">{look.motto}</p>}
+          <small className="gb3-meta">
+            {g.members.length}/5명 · 함께한 지 {days}일째
+          </small>
+          <ul className="gb3-members">
+            {g.members.map((m) => (
+              <li key={m.id} className={m.isMe ? 'me' : ''}>
+                <Mate g={g} id={m.id} size={44} />
+                <b>{m.isMe ? '나' : m.nickname}</b>
+              </li>
+            ))}
+          </ul>
         </div>
       </header>
       {edit && <GuildDeco g={g} onClose={() => setEdit(false)} />}
