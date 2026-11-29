@@ -116,6 +116,7 @@ export function Home({ go }: { go: (t: Tab) => void }) {
       {/* 연속 출석: 큰 숫자 + 발자국 7개 (2026-11-29 보영: 눈에 띄게) */}
       <section className={`streak2 ${streak > 0 ? 'on' : ''}`}>
         <div className="streak2-top">
+          <img className="streak2-cat" src={ART[streak > 0 ? 't_happy' : 'sit']} alt="" />
           <span className="streak2-label">연속 출석</span>
           <b>
             {streak > 0 ? (
@@ -132,8 +133,14 @@ export function Home({ go }: { go: (t: Tab) => void }) {
           {Array.from({ length: 7 }, (_, i) => {
             const n = Math.min(streak, 7)
             return (
-              <span key={i} className={i < n ? 'on' : i === n ? 'next' : ''}>
-                <img src={ART.i_paw} alt="" />
+              <span key={i} className={i < n ? 'on' : i === n ? 'next' : ''} style={{ animationDelay: `${i * 0.12}s` }}>
+                <svg viewBox="0 0 48 48" aria-hidden>
+                  <ellipse cx="11" cy="20" rx="5" ry="6.5" transform="rotate(-18 11 20)" />
+                  <ellipse cx="19.5" cy="11.5" rx="5" ry="6.8" transform="rotate(-6 19.5 11.5)" />
+                  <ellipse cx="28.5" cy="11.5" rx="5" ry="6.8" transform="rotate(6 28.5 11.5)" />
+                  <ellipse cx="37" cy="20" rx="5" ry="6.5" transform="rotate(18 37 20)" />
+                  <path d="M24 22c-6.5 0-12.5 7-12.5 12.2 0 4.1 3.2 6.3 6.6 6.3 2.4 0 3.9-1.2 5.9-1.2s3.5 1.2 5.9 1.2c3.4 0 6.6-2.2 6.6-6.3C36.5 29 30.5 22 24 22Z" />
+                </svg>
                 <small>{i + 1}일</small>
               </span>
             )
