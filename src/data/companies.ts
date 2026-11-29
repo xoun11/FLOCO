@@ -15,7 +15,7 @@ export type Company = {
 
 type File = { updatedAt: string; source: string; items: Record<string, Company> }
 
-const REMOTE = 'https://raw.githubusercontent.com/crystalby7-lab/FLOCO/main/public/companies.json'
+const REMOTE = 'https://raw.githubusercontent.com/xoun11/FLOCO/main/public/companies.json'
 const LOCAL = `${import.meta.env.BASE_URL}companies.json`
 
 let items: Record<string, Company> | null = null

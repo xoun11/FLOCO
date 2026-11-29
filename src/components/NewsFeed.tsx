@@ -4,7 +4,7 @@ import { ART } from './CatView'
 import { NewsLinks } from './NewsLinks'
 
 type Item = { title: string; desc: string; url: string; source: string; at: string }
-const URLS = ['https://raw.githubusercontent.com/crystalby7-lab/FLOCO/main/public/gnews.json', `${import.meta.env.BASE_URL}gnews.json`]
+const URLS = ['https://raw.githubusercontent.com/xoun11/FLOCO/main/public/gnews.json', `${import.meta.env.BASE_URL}gnews.json`]
 
 const ago = (iso: string) => {
   const m = Math.round((Date.now() - new Date(iso).getTime()) / 60000)

@@ -1,4 +1,4 @@
-# main에 올라갈 때마다 앱을 빌드해서 GitHub Pages(https://crystalby7-lab.github.io/floco/)에 올린다.
+# main에 올라갈 때마다 앱을 빌드해서 GitHub Pages(https://xoun11.github.io/floco/)에 올린다.
 name: Deploy to GitHub Pages
 
 on:

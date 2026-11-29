@@ -64,10 +64,10 @@ export function asOfLabel(): string | null {
   return `${Number(m)}월 ${Number(d)}일 종가 기준`
 }
 
-const REMOTE = 'https://raw.githubusercontent.com/crystalby7-lab/FLOCO/main/public/prices.json'
+const REMOTE = 'https://raw.githubusercontent.com/xoun11/FLOCO/main/public/prices.json'
 const LOCAL = `${import.meta.env.BASE_URL}prices.json`
 // 미국 종목·환율 (scripts/fetch-us-prices.mjs가 GitHub에서 야후 종가를 받아 원화로 바꿔 둔 것)
-const US_REMOTE = 'https://raw.githubusercontent.com/crystalby7-lab/FLOCO/main/public/prices_us.json'
+const US_REMOTE = 'https://raw.githubusercontent.com/xoun11/FLOCO/main/public/prices_us.json'
 const US_LOCAL = `${import.meta.env.BASE_URL}prices_us.json`
 type UsPrices = { updatedAt: string; asOf: string; fx: Close[]; series: Record<string, Close[]> }
 let us: UsPrices | null = null

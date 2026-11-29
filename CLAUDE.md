@@ -8,7 +8,7 @@
 - `npm install` → `npm run dev` (휴대폰 화면처럼 보이게 만든 웹앱, 폭 440px 기준)
 - `npm run build` — 타입 검사 + 빌드 (작업 끝나면 꼭 통과 확인)
 - `npm run build:single` — 파일 하나짜리 미리보기(dist-single)
-- 배포: main에 push하면 `.github/workflows/pages.yml`이 빌드해서 GitHub Pages(https://crystalby7-lab.github.io/floco/)에 올림. `vite.config.ts`의 `base: './'`는 지우지 말 것.
+- 배포: main에 push하면 `.github/workflows/pages.yml`이 빌드해서 GitHub Pages(https://xoun11.github.io/floco/)에 올림. `vite.config.ts`의 `base: './'`는 지우지 말 것.
 
 ## 구조
 - `src/store.ts` — 전체 상태(useSyncExternalStore + localStorage `floco-mvp-v1`), 규칙 `RULES`, 모든 동작 `actions`. 새 필드를 넣으면 `migrate()`에 기본값을 꼭 추가.
@@ -171,7 +171,7 @@
 - 동의 후 **Google로 시작하기**만 있음(로그인 없이 둘러보기 없음). `state.consent`·`state.account`(provider 'google', email), 서버 users 문서에도 저장.
 - `sync.ts signInGoogle()`: 처음엔 익명으로 붙어 있다가 구글을 같은 계정에 이어 붙임(linkWithPopup, 기록 유지). 그 구글 계정이 이미 다른 데서 쓰이면 그 계정으로 들어가고 이 기기 기록을 비운 뒤 새로고침해서 서버 기록을 받음. 다음부터는 `authStateReady`로 구글 계정 그대로 시작.
 - 설정 → 로그아웃 = `signOutAll()`(구글 로그아웃 + 이 기기 기록 비우기, 서버 기록은 남음).
-- Firebase 콘솔에서 필요: Authentication → 로그인 방법 **Google 사용**, 승인된 도메인에 `crystalby7-lab.github.io`.
+- Firebase 콘솔에서 필요: Authentication → 로그인 방법 **Google 사용**, 승인된 도메인에 `xoun11.github.io`.
 
 ## 서영 언니 주식 데이터 인수인계 적용 (2026-11-20)
 - 가격 방식은 **1번(공식 종가 유지)**: 국내는 그대로 공공데이터포털 종가(prices.json). 앱(웹)에서 야후를 직접 부르면 막혀서(CORS) 실시간은 안 씀.
