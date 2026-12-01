@@ -898,7 +898,7 @@ function ProposalForm({ g, day, start, compare, order, onClose }: { g: Guild; da
             <p className="review-title">AI 친구가 이유를 읽는 중…</p>
           ) : result?.pass ? (
             <>
-              <p className="review-title">주문을 넣었어요! 길드 친구들이 확인하면 체결돼요</p>
+              <p className="review-title">체결됐어요! 친구들이 근거를 보고 찬성·반대를 골라요</p>
               <p className="sub">이유 확인 통과 · 경험치 +{RULES.exp.proposalPass}</p>
               <div className="review-sum">
                 <span>{tickerOf(ticker).name}</span>

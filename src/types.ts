@@ -28,7 +28,7 @@ export type Cat = {
 
 export type AiResult = { pass: boolean; message: string; hint?: string }
 
-export type Vote = { memberId: string; agree: boolean; reason?: string }
+export type Vote = { memberId: string; agree: boolean; reason?: string; at?: number } // 친구 거래 찬성·반대 (반대는 이유 필수). 계좌가 각자라 체결을 막지는 않는 의견 투표
 
 export type ProposalStatus = 'voting' | 'holding' | 'rejected' | 'sold' // voting은 예전 저장본 호환용 (지금은 바로 체결)
 
@@ -78,7 +78,7 @@ export type FeedItem = { id: string; text: string; at: number; icon: string }
 export type GuildLook = { theme: string; emblem: string; motto: string }
 
 // 길드원이 한 일 한 줄. key가 같으면 한 번만 남는다 (같은 레슨·같은 거래 중복 방지)
-export type ActKind = 'lesson' | 'review' | 'reason' | 'retro' | 'care' | 'post'
+export type ActKind = 'lesson' | 'review' | 'reason' | 'retro' | 'care' | 'post' | 'vote'
 export type Act = { id: string; memberId: string; kind: ActKind; key: string; text: string; at: number }
 export type WeekRecord = { week: string; mission: string; total: number; goal: number; done: boolean; members?: number } // members: 그 주에 한 번이라도 보탠 친구 수
 // 친구에게 의견 부탁하기 (3일 뒤 만료)

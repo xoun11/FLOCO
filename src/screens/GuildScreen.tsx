@@ -11,6 +11,7 @@ import { GuildBanner } from '../components/GuildBanner'
 import { WeekQuest } from '../components/WeekQuest'
 import { Footprints } from '../components/Footprints'
 import { WeekAlbum } from '../components/WeekAlbum'
+import { GuildRetros, GuildVotes } from '../components/GuildVotes'
 import type { Tab } from '../App'
 import type { FeedItem, Post, Proposal, Retro } from '../types'
 
@@ -177,6 +178,9 @@ export function GuildScreen({ go }: { go?: (t: Tab) => void }) {
             </section>
           )}
 
+          {/* 친구 거래 찬성·반대 투표 (2026-12-01) */}
+          <GuildVotes flash={flash} />
+
           {/* ④ 친구들의 발자국 */}
           <Footprints />
 
@@ -206,6 +210,9 @@ export function GuildScreen({ go }: { go?: (t: Tab) => void }) {
               </button>
             )}
           </section>
+
+          {/* 돌아보기 글 (2026-12-01) */}
+          <GuildRetros />
         </>
       )}
 

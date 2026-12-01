@@ -4,7 +4,7 @@ import { useGame } from '../store'
 import { ART } from './CatView'
 import type { ActKind } from '../types'
 
-const ICON: Record<ActKind, string> = { lesson: 'i_star', review: 'i_heart', reason: 'i_paw', retro: 'i_paw', care: 'i_fish', post: 'i_paw' }
+const ICON: Record<ActKind, string> = { lesson: 'i_star', review: 'i_heart', reason: 'i_paw', retro: 'i_paw', care: 'i_fish', post: 'i_paw', vote: 'i_heart' }
 const wa = (n: string) => ((n.charCodeAt(n.length - 1) - 0xac00) % 28 > 0 ? '과' : '와')
 const ago = (at: number) => {
   const m = Math.floor((Date.now() - at) / 60000)

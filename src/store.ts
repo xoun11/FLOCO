@@ -432,6 +432,29 @@ export const actions = {
     return remote.join(c)
   },
 
+  // 친구 거래에 찬성·반대 (2026-12-01): 내 거래엔 못 함, 한 사람 한 표(바꾸기 가능), 반대는 이유 10자 이상.
+  // 계좌가 각자라 체결을 막지 않는 의견 투표. 금액·수익률과 상관없이 근거만 보고 고름.
+  voteTrade(proposalId: string, agree: boolean, reason = ''): string | null {
+    const g = state.guild
+    if (!g) return '길드가 없어요.'
+    const myId = me(g).id
+    const p = g.proposals.find((x) => x.id === proposalId)
+    if (!p) return '거래를 찾을 수 없어요.'
+    if (p.proposerId === myId) return '내 거래에는 투표할 수 없어요.'
+    const why = reason.trim()
+    if (!agree && why.length < 10) return '반대할 땐 이유를 10자 이상 써 주세요.'
+    updateGuild((gg) => {
+      const next = {
+        ...gg,
+        proposals: gg.proposals.map((x) =>
+          x.id === proposalId ? { ...x, votes: [...(x.votes ?? []).filter((v) => v.memberId !== myId), { memberId: myId, agree, ...(agree ? {} : { reason: why }), at: now() }] } : x,
+        ),
+      }
+      return addAct(next, myId, 'vote', `vote:${myId}:${proposalId}`, `${tickerOf(p.ticker).name} 거래에 ${agree ? '찬성' : '반대'}했어요`)
+    })
+    return null
+  },
+
   claimTraining() {
     updateGuild((g) => {
       const { gold } = trainingAvailable(g.cat)

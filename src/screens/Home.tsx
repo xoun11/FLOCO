@@ -1,7 +1,7 @@
 // 홈: 고양이 돌보러 가기 배너 · 연속 출석 · 오늘 할 일 · 이어서 하기 · 오늘의 질문 · 내 계좌 · 뉴스
 // 길드 소식(피드)은 길드 탭으로 옮겼다.
 import { useEffect, useState } from 'react'
-import { actions, catNow, me, memberName, mustRetro, needReview, RULES, streakNow, today, unlocked, useGame, vault } from '../store'
+import { actions, catNow, me, trainingAvailable, memberName, mustRetro, needReview, RULES, streakNow, today, unlocked, useGame, vault } from '../store'
 import { changePct, priceOf, tickerOf } from '../data/market'
 import { COURSE, TRACKS, dailyOx } from '../data/curriculum'
 import { SHOPS } from '../data/world'
@@ -16,6 +16,7 @@ import { NewsFeed } from '../components/NewsFeed'
 import type { Cat, Daily } from '../types'
 import type { Tab } from '../App'
 import { CatWorld } from './CatWorld'
+import { Coin } from '../components/Icons'
 
 function useTick(ms = 30_000) {
   const [, setT] = useState(0)
@@ -40,6 +41,7 @@ export function Home({ go }: { go: (t: Tab) => void }) {
   const s = useGame()
   const g = s.guild!
   const cat = catNow(g.cat)
+  const train = trainingAvailable(g.cat)
   const myId = me(g).id
   const v = vault(g, s.day)
   const tod = timeOfDay()
@@ -113,6 +115,42 @@ export function Home({ go }: { go: (t: Tab) => void }) {
 
   return (
     <div className="tab-panel home live">
+      {/* 같이 키우는 고양이 상태 + 자동 훈련 보상 (2026-12-01) */}
+      <section className="cstat">
+        <button className="cstat-cat" onClick={() => setWorld({ dress: false })} aria-label={`${cat.name} 돌보러 가기`}>
+          <img src={ART[cat.hunger < 40 || cat.mood < 40 ? 'face_sad' : 'sit']} alt="" />
+        </button>
+        <div className="cstat-main">
+          <div className="cstat-name">
+            <b>{cat.name}</b>
+            <span>Lv.{cat.level}</span>
+          </div>
+          {(
+            [
+              ['배고픔', cat.hunger, 'hunger'],
+              ['기분', cat.mood, 'mood'],
+              ['레벨', Math.min(100, (cat.exp / RULES.expPerLevel) * 100), 'exp'],
+            ] as const
+          ).map(([label, v, k]) => (
+            <div key={k} className={`cstat-bar ${k} ${k !== 'exp' && v < 40 ? 'low' : ''}`}>
+              <small>{label}</small>
+              <i>
+                <i style={{ width: `${Math.max(3, v)}%` }} />
+              </i>
+              <em>{k === 'exp' ? `${cat.exp}/${RULES.expPerLevel}` : Math.round(v)}</em>
+            </div>
+          ))}
+        </div>
+        <button className={`cstat-train ${train.gold > 0 ? 'ready' : ''}`} disabled={train.gold <= 0} onClick={actions.claimTraining}>
+          <Coin size={26} />
+          <span>
+            자동 훈련 보상
+            <b>{train.gold > 0 ? `코인 +${train.gold}` : '쌓이는 중'}</b>
+          </span>
+          {train.full && <em>가득!</em>}
+        </button>
+      </section>
+
       {/* 연속 출석: 큰 숫자 + 발자국 7개 (2026-11-29 보영: 눈에 띄게) */}
       <section className={`streak3 ${streak > 0 ? 'on' : ''}`}>
         <div className="streak3-head">
